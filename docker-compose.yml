@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:17
+    container_name: ts-fullstack-template-app_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ts-fullstack-template-app_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ts-fullstack-template-app_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d ts-fullstack-template-app_db -h localhost || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ts-fullstack-template-app_db_data:
